@@ -3,70 +3,221 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PDF Scanner Z – Scan documents, receipts and bills</title>
-<meta name="description" content="Clean scans from crumpled paper, sign and fill forms, searchable PDFs, receipts and bill reminders. Unlimited free scans, no account, everything stays on your iPhone.">
+<title>PDF Scanner Z – Document Scanner &amp; PDF Editor for iPhone</title>
+<meta name="description" content="Scan, edit, sign and send any document from your iPhone. Turn crumpled bills and receipts into crisp PDFs, fill in PDF forms, sign them and send them under 2 MB. No account, no ads, no watermark.">
 <link rel="icon" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
-<meta property="og:title" content="PDF Scanner Z">
-<meta property="og:description" content="Clean scans from crumpled paper, sign and fill forms, searchable PDFs, receipts and bill reminders. Everything stays on your iPhone.">
-<meta property="og:image" content="https://pdfscannerz.com/icon.png">
+<meta name="apple-itunes-app" content="app-id=6845298913">
+<meta property="og:title" content="PDF Scanner Z – Scan. Edit. Sign. Send.">
+<meta property="og:description" content="Crumpled paper becomes a crisp PDF you can fill in, sign and send in seconds. No account, no ads, no watermark.">
+<meta property="og:image" content="https://pdfscannerz.com/img/og.jpg">
 <meta property="og:url" content="https://pdfscannerz.com/">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"PDF Scanner Z","operatingSystem":"iOS","applicationCategory":"BusinessApplication",
+ "description":"Document scanner and PDF editor for iPhone: scan to PDF, fix crumpled paper, fill and sign PDFs, OCR, receipts.",
+ "offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"url":"https://pdfscannerz.com/",
+ "downloadUrl":"https://apps.apple.com/app/id6845298913"}
+</script>
 <style>
-  :root { --blue: #2457D6; }
+  :root { --blue: #2563eb; --sky: #7dd3fc; --navy: #06143d; --ink: #1c1c1e; }
   * { box-sizing: border-box; }
-  body { font: 17px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: #1c1c1e; margin: 0; background: #f7f8fb; }
-  main { max-width: 980px; margin: 0 auto; padding: 32px 24px 64px; }
-  nav { display: flex; align-items: center; gap: 12px; font-weight: 600; }
-  nav img { width: 40px; height: 40px; border-radius: 9px; }
-  nav img.z { width: auto; height: 50px; border-radius: 0; }
-  nav { font-size: 28px; font-weight: 800; gap: 6px; letter-spacing: -0.5px; }
-  .hero { display: grid; grid-template-columns: 1.1fr 1fr; gap: 40px; align-items: center; padding: 48px 0; }
-  h1 { font-size: 46px; line-height: 1.08; margin: 0 0 16px; letter-spacing: -0.5px; }
-  .lead { font-size: 20px; color: #3a3a3c; margin: 0 0 24px; }
-  .cta { display: inline-block; background: var(--blue); color: #fff; padding: 14px 22px; border-radius: 14px; text-decoration: none; font-weight: 600; }
-  .hero img { width: 100%; border-radius: 40px; box-shadow: 0 24px 60px rgba(11,17,32,.25); }
+  body { font: 17px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: var(--ink); margin: 0; background: #f6f8fc; }
+  a { color: var(--blue); }
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+  header.top { background: radial-gradient(1200px 800px at 15% 0%, #2f6bff 0%, #1236a8 35%, #0a1f5e 65%, var(--navy) 100%); color: #fff; }
+  nav { display: flex; align-items: center; justify-content: space-between; padding: 22px 0; }
+  .brand { display: flex; align-items: center; gap: 12px; font-size: 22px; font-weight: 800; color: #fff; text-decoration: none; }
+  .brand img { width: 42px; height: 42px; border-radius: 10px; }
+  nav .links a { color: #dbe7ff; text-decoration: none; margin-left: 22px; font-weight: 600; font-size: 15px; }
+  .hero { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; padding: 40px 0 70px; }
+  h1 { font-size: 64px; line-height: 1.0; margin: 0 0 20px; letter-spacing: -2px; }
+  h1 em { font-style: normal; color: var(--sky); }
+  .lead { font-size: 21px; color: #dbe7ff; margin: 0 0 26px; max-width: 34em; }
+  .chips { display: flex; gap: 10px; flex-wrap: wrap; margin: 0 0 30px; padding: 0; list-style: none; }
+  .chips li { padding: 7px 16px; border-radius: 99px; font-size: 15px; font-weight: 700; background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.28); }
+  .chips li::before { content: "\2713"; color: var(--sky); margin-right: 8px; }
+  .cta { display: inline-flex; align-items: center; gap: 10px; background: #fff; color: #0b1f4d; padding: 15px 26px; border-radius: 16px; text-decoration: none; font-weight: 800; font-size: 18px; box-shadow: 0 12px 30px rgba(0,0,0,.25); }
+  .cta svg { width: 22px; height: 22px; }
+  .note { margin-top: 12px; font-size: 14px; color: #b9c9ec; }
+  .hero-pair { position: relative; height: 620px; }
+  .hero-pair img { position: absolute; width: 270px; border-radius: 30px; box-shadow: 0 40px 90px rgba(0,0,0,.5); }
+  .hero-pair img:first-child { left: 8%; top: 0; transform: rotate(-4deg); }
+  .hero-pair img:last-child { right: 6%; top: 50px; transform: rotate(4deg); }
+  section { padding: 70px 0 10px; }
+  h2 { font-size: 40px; line-height: 1.1; letter-spacing: -1px; margin: 0 0 10px; }
+  h2 em { font-style: normal; color: var(--blue); }
+  .sub { color: #48484a; margin: 0 0 30px; font-size: 19px; max-width: 40em; }
+  .shots { display: flex; gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 8px 4px 24px; }
+  .shots img { width: 250px; flex: 0 0 auto; border-radius: 26px; scroll-snap-align: start; box-shadow: 0 16px 40px rgba(11,17,32,.18); }
+  .feature { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: center; padding: 40px 0; }
+  .feature.flip .text { order: 2; }
+  .feature img { width: 100%; max-width: 360px; justify-self: center; border-radius: 30px; box-shadow: 0 24px 60px rgba(11,17,32,.2); }
+  .feature h3 { font-size: 34px; line-height: 1.1; letter-spacing: -.8px; margin: 0 0 12px; }
+  .feature ul { padding-left: 20px; color: #3a3a3c; margin: 14px 0 0; }
+  .feature li { margin: 6px 0; }
   .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-  .card { background: #fff; border-radius: 18px; padding: 22px; box-shadow: 0 1px 2px rgba(0,0,0,.05); }
-  .card h3 { margin: 0 0 6px; font-size: 18px; }
+  .card { background: #fff; border-radius: 18px; padding: 22px; box-shadow: 0 1px 3px rgba(0,0,0,.06); }
+  .card h4 { margin: 0 0 6px; font-size: 18px; }
   .card p { margin: 0; color: #48484a; font-size: 15px; }
-  h2 { font-size: 28px; margin: 48px 0 6px; letter-spacing: -0.3px; }
-  .sub { color: #48484a; margin: 0 0 18px; }
-  .pro { display: inline-block; font-size: 12px; font-weight: 800; color: var(--blue); background: rgba(36,87,214,.12); padding: 2px 7px; border-radius: 99px; margin-left: 6px; vertical-align: 2px; }
-  footer { margin-top: 48px; color: #6e6e73; font-size: 14px; display: flex; gap: 18px; flex-wrap: wrap; }
+  .pro { display: inline-block; font-size: 11px; font-weight: 800; color: var(--blue); background: rgba(37,99,235,.12); padding: 2px 7px; border-radius: 99px; margin-left: 6px; vertical-align: 2px; }
+  .plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .plan { background: #fff; border-radius: 18px; padding: 24px; box-shadow: 0 1px 3px rgba(0,0,0,.06); }
+  .plan.best { outline: 3px solid var(--blue); }
+  .plan b { font-size: 28px; display: block; margin: 6px 0; }
+  .faq details { background: #fff; border-radius: 14px; padding: 16px 20px; margin: 10px 0; box-shadow: 0 1px 3px rgba(0,0,0,.05); }
+  .faq summary { font-weight: 700; cursor: pointer; }
+  .faq p { color: #3a3a3c; margin: 10px 0 0; }
+  .final { background: radial-gradient(900px 500px at 20% 0%, #2f6bff 0%, #0a1f5e 70%, var(--navy) 100%); color: #fff; border-radius: 28px; padding: 50px; text-align: center; margin: 70px 0 30px; }
+  .final h2 { color: #fff; }
+  .final p { color: #dbe7ff; margin: 0 0 26px; font-size: 19px; }
+  footer { color: #6e6e73; font-size: 14px; padding: 20px 0 50px; display: flex; gap: 18px; flex-wrap: wrap; }
   footer a { color: #6e6e73; }
-  @media (max-width: 760px) { .hero { grid-template-columns: 1fr; padding: 24px 0; } h1 { font-size: 36px; } .grid { grid-template-columns: 1fr; } }
+  @media (max-width: 820px) {
+    .hero, .feature { grid-template-columns: 1fr; }
+    .hero-pair { height: 440px; } .hero-pair img { width: 190px; }
+    .feature.flip .text { order: 0; }
+    h1 { font-size: 46px; } h2 { font-size: 32px; }
+    .grid, .plans { grid-template-columns: 1fr; }
+    nav .links { display: none; }
+    .final { padding: 34px 22px; }
+  }
 </style>
 </head>
 <body>
-<main>
-  <nav>PDF Scanner<img class="z" src="zmark.png" alt="Z"></nav>
-  <section class="hero">
-    <div>
-      <h1>Scan it once.<br>Never lose track of it.</h1>
-      <p class="lead">Turn bills, receipts, forms and IDs into clean, searchable PDFs. Even crumpled, shadowed paper comes out flat and white.</p>
-      <a class="cta" href="#">Coming soon on the App Store</a>
+<header class="top">
+  <div class="wrap">
+    <nav>
+      <a class="brand" href="/"><img src="icon.png" alt="">PDF Scanner Z</a>
+      <div class="links"><a href="#features">Features</a><a href="#pricing">Pricing</a><a href="support.html">Support</a></div>
+    </nav>
+    <div class="hero">
+      <div>
+        <h1>Scan. Edit.<br><em>Sign. Send.</em></h1>
+        <p class="lead">The document scanner and PDF editor for iPhone. Crumpled bills, faded receipts and paper forms become crisp PDFs you can fill in, sign and send in seconds.</p>
+        <ul class="chips"><li>No ads</li><li>No account</li><li>No watermark</li><li>Unlimited free scans</li></ul>
+        <a class="cta" href="https://apps.apple.com/app/id6845298913">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a1 1 0 0 1 1 1v10.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-5 5a1 1 0 0 1-1.4 0l-5-5a1 1 0 1 1 1.4-1.4l3.3 3.3V3a1 1 0 0 1 1-1zM4 19a1 1 0 0 1 1-1h14a1 1 0 1 1 0 2H5a1 1 0 0 1-1-1z"/></svg>
+          Get it on the App Store</a>
+        <div class="note">Free for iPhone. Pro tools are optional.</div>
+      </div>
+      <div class="hero-pair">
+        <img src="img/01-hero.jpg" alt="A crumpled bill before, and the crisp PDF PDF Scanner Z made from it after">
+        <img src="img/02-fill-sign.jpg" alt="Fill and sign any PDF">
+      </div>
     </div>
-    <img src="hero.png" alt="PDF Scanner Z on iPhone: the Home screen and Sign &amp; fill">
+  </div>
+</header>
+
+<main class="wrap">
+  <section>
+    <h2>See it in <em>action</em></h2>
+    <p class="sub">Swipe through the app: real screens, real results.</p>
+    <div class="shots">
+      <img src="img/01-hero.jpg" alt="Crumpled paper becomes a crisp PDF" loading="lazy">
+      <img src="img/02-fill-sign.jpg" alt="Edit and sign any PDF" loading="lazy">
+      <img src="img/03-scan.jpg" alt="Scan anything to PDF" loading="lazy">
+      <img src="img/04-wrinkles.jpg" alt="Wrinkle and shadow remover" loading="lazy">
+      <img src="img/05-send.jpg" alt="Send PDFs under 2 MB" loading="lazy">
+      <img src="img/06-looks.jpg" alt="10 looks for any page" loading="lazy">
+      <img src="img/07-text.jpg" alt="Copy text from any scan" loading="lazy">
+      <img src="img/08-receipts.jpg" alt="Receipt scanner" loading="lazy">
+      <img src="img/09-markup.jpg" alt="Draw, highlight, black out" loading="lazy">
+      <img src="img/10-private.jpg" alt="Private by design" loading="lazy">
+    </div>
   </section>
-  <section class="grid">
-    <div class="card"><h3>Clean scans</h3><p>Shadows, creases and wrinkles are smoothed away automatically. Auto, Color, Gray and B&amp;W looks.</p></div>
-    <div class="card"><h3>Finds what matters</h3><p>Every page is read on your phone. Search any word, and bills and receipts are named and filed for you.</p></div>
-    <div class="card"><h3>Receipts and reminders</h3><p>Store, date and total read from receipts. Reminders before bills are due and return windows close.</p></div>
-    <div class="card"><h3>Free, unlimited</h3><p>Unlimited scans and PDF exports. Never a watermark.</p></div>
-    <div class="card"><h3>Private</h3><p>No account. Your documents stay on your iPhone, with an optional Face ID lock.</p></div>
-    <div class="card"><h3>Share anywhere</h3><p>PDF, JPG or text, through Mail, Messages, Files and more. Open PDFs from other apps right in PDF Scanner Z.</p></div>
+
+  <section id="features">
+    <div class="feature">
+      <div class="text">
+        <h3>Crumpled paper? Fixed.</h3>
+        <p>The wrinkle and shadow remover flattens creases, folds and uneven light, so a page from your pocket looks like it came off a flatbed scanner.</p>
+        <ul>
+          <li>Paper white wipes away faint crease lines and stains</li>
+          <li>10 looks: Auto, Magic, Color, Gray, B&amp;W, Bold text, Ink saver, Whiteboard, Photo, Original</li>
+          <li>Sliders for brightness, contrast, text darkness, sharpness, color and warmth</li>
+          <li>Hold to compare with the original</li>
+        </ul>
+      </div>
+      <img src="img/04-wrinkles.jpg" alt="Wrinkle and shadow remover" loading="lazy">
+    </div>
+
+    <div class="feature flip">
+      <div class="text">
+        <h3>Fill &amp; sign any PDF, as easy as a pen.</h3>
+        <p>Open a PDF from Files, Mail or Safari and just tap where you want to write.</p>
+        <ul>
+          <li>Tap anywhere on the page and type right there</li>
+          <li>Tap a PDF's form fields to fill them in and tick checkboxes</li>
+          <li>Draw your signature once and reuse it anywhere</li>
+          <li>Dates, checkmarks, stamps like PAID and SIGNED, highlights</li>
+          <li>Black out account numbers: they're removed from the file, not just covered</li>
+        </ul>
+      </div>
+      <img src="img/02-fill-sign.jpg" alt="Fill and sign a PDF" loading="lazy">
+    </div>
+
+    <div class="feature">
+      <div class="text">
+        <h3>Send it anywhere, under 2 MB.</h3>
+        <p>Upload forms and email often have a size limit. PDF Scanner Z shrinks your PDF until it fits.</p>
+        <ul>
+          <li>Share as PDF, JPG images or text: Mail, Messages, AirDrop, Files, print</li>
+          <li>Lock PDFs with a password</li>
+          <li>Searchable PDFs that work in Files, Mail and Acrobat</li>
+        </ul>
+      </div>
+      <img src="img/05-send.jpg" alt="Send PDFs under 2 MB" loading="lazy">
+    </div>
   </section>
-  <h2>Pro tools</h2>
-  <p class="sub">For the jobs that come with a deadline. Pro is optional: scanning and PDFs stay free.</p>
-  <section class="grid">
-    <div class="card"><h3>Sign &amp; fill <span class="pro">PRO</span></h3><p>Your saved signature, typed text, dates, checkmarks and stamps like PAID or SIGNED, on any page.</p></div>
-    <div class="card"><h3>Black out <span class="pro">PRO</span></h3><p>Hide account and ID numbers before you share. They're removed from the file, not just covered.</p></div>
-    <div class="card"><h3>Under 2 MB <span class="pro">PRO</span></h3><p>Shrink PDFs for email and upload sites with a size limit, and lock them with a password.</p></div>
-    <div class="card"><h3>ID cards <span class="pro">PRO</span></h3><p>Front and back of a license or insurance card on one printable page, at real size.</p></div>
-    <div class="card"><h3>Reminders <span class="pro">PRO</span></h3><p>Due dates and expirations found on your scans, with a reminder before they matter.</p></div>
-    <div class="card"><h3>Searchable PDFs &amp; reports <span class="pro">PRO</span></h3><p>Copy any word from your PDFs in Files, Mail or Acrobat. Receipts by month as a spreadsheet.</p></div>
+
+  <section>
+    <h2>Everything a <em>scanner app</em> should do</h2>
+    <p class="sub">And a few things most don't.</p>
+    <div class="grid">
+      <div class="card"><h4>Scan to PDF</h4><p>Bills, letters, forms, contracts, tax papers, receipts, IDs, notes and whiteboards. Automatic edges and multi-page scans.</p></div>
+      <div class="card"><h4>Photo to PDF</h4><p>Turn any photo or JPG into a clean PDF. Import from Photos or Files.</p></div>
+      <div class="card"><h4>PDF reader &amp; editor</h4><p>Full-screen reader with Find. Duplicate, insert, extract, merge, reorder, rotate and crop pages.</p></div>
+      <div class="card"><h4>Copy text (OCR)</h4><p>Every page is read on your iPhone. Search any word and copy the text.</p></div>
+      <div class="card"><h4>Receipt scanner<span class="pro">PRO export</span></h4><p>Store, date and total read for you, by month and category. Export a spreadsheet for expenses and taxes.</p></div>
+      <div class="card"><h4>Bills &amp; reminders<span class="pro">PRO</span></h4><p>Due dates and ID expiry dates found on your scans, with one-tap reminders.</p></div>
+      <div class="card"><h4>ID card scanner<span class="pro">PRO</span></h4><p>Front and back of a license or insurance card on one printable page, at real size.</p></div>
+      <div class="card"><h4>Named &amp; filed</h4><p>Bills, receipts and IDs are named and filed in their own folders for you.</p></div>
+      <div class="card"><h4>Widgets &amp; Siri</h4><p>Scan from the Home Screen or Lock Screen widget, or ask Siri and Shortcuts.</p></div>
+    </div>
   </section>
+
+  <section>
+    <h2>Private <em>by design</em></h2>
+    <p class="sub">Scanning and text recognition happen on your iPhone. Nothing is uploaded, there's no account, and you can lock the app with Face ID. <a href="privacy.html">Privacy Policy</a></p>
+  </section>
+
+  <section id="pricing">
+    <h2>Free, <em>with optional Pro</em></h2>
+    <p class="sub">Free: unlimited scans, cleanup, all 10 looks and sliders, the PDF reader, page tools, search, folders and PDF export. Never a watermark. Pro adds Fill &amp; Sign, black-out and white-out, under-2 MB and password PDFs, searchable PDFs, ID card pages, reminders and receipt spreadsheets.</p>
+    <div class="plans">
+      <div class="plan best">Pro Yearly<b>$29.99</b>per year. Best value.</div>
+      <div class="plan">Pro Weekly<b>$4.99</b>per week</div>
+      <div class="plan">Pro Lifetime<b>$49.99</b>one-time purchase</div>
+    </div>
+    <p class="note" style="color:#6e6e73">US prices. Subscriptions renew automatically until canceled in Settings &gt; Apple Account &gt; Subscriptions.</p>
+  </section>
+
+  <section class="faq">
+    <h2>Questions</h2>
+    <details><summary>Is PDF Scanner Z really free?</summary><p>Yes. Scanning, cleanup, the PDF reader, search and PDF export are free, with no scan limit and no watermark. Pro is optional.</p></details>
+    <details><summary>Can I fill in and sign a PDF someone emailed me?</summary><p>Yes. Open it from Mail or Files in PDF Scanner Z, or tap Fill &amp; Sign on the Home screen. Tap to type, tap form fields to fill them in, and add your signature.</p></details>
+    <details><summary>Will it fix a wrinkled or folded page?</summary><p>Yes. The wrinkle and shadow remover flattens creases and uneven light automatically, and you can fine-tune it with sliders.</p></details>
+    <details><summary>Are my documents uploaded anywhere?</summary><p>No. Everything stays on your iPhone. There's no account and the app collects no data.</p></details>
+    <details><summary>How do I make a PDF small enough for an upload site?</summary><p>Share it and pick Under 2 MB. The app shrinks the file step by step until it fits.</p></details>
+  </section>
+
+  <div class="final">
+    <h2>Scan. Edit. Sign. Send.</h2>
+    <p>Free on the App Store for iPhone.</p>
+    <a class="cta" href="https://apps.apple.com/app/id6845298913">Get it on the App Store</a>
+  </div>
+
   <footer>
     <span>© 2026 PDF Scanner Z</span>
     <a href="support.html">Support</a>
